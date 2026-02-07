@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rent-A-Boyfriend</title>
+
+<style>
+  :root{
+    --bg:#0b1020;
+    --panel:#121a33;
+    --text:#e9ecff;
+    --muted:#a9b0d6;
+    --accent:#7c5cff;
+    --accent2:#2ee59d;
+    --border: rgba(255,255,255,.10);
+    --shadow: 0 12px 40px rgba(0,0,0,.35);
+    --radius: 18px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  }
+
+  body{
+    margin:0;
+    color:var(--text);
+    background:
+      radial-gradient(1200px 700px at 10% 10%, rgba(124,92,255,.25), transparent 60%),
+      radial-gradient(900px 600px at 90% 20%, rgba(46,229,157,.18), transparent 55%),
+      radial-gradient(1000px 800px at 60% 90%, rgba(255,77,109,.12), transparent 60%),
+      var(--bg);
+  }
+
+  .wrap{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 18px 70px;
+  }
+
+  header{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(18,26,51,.65);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow);
+  }
+
+  .brand{
+    display:flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .logo{
+    width:44px;
+    height:44px;
+    border-radius:14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display:grid;
+    place-items:center;
+    font-weight: 900;
+  }
+
+  h1{
+    margin:0;
+    font-size: 18px;
+    letter-spacing: .2px;
+  }
+
+  .grid{
+    margin-top: 18px;
+    display:grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 18px;
+  }
+
+  @media (max-width: 900px){
+    .grid{ grid-template-columns: 1fr; }
+  }
+
+  .panel{
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(18,26,51,.55);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+
+  .panel h2{
+    margin:0;
+    padding: 16px;
+    font-size: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel .content{
+    padding: 16px;
+  }
+
+  input, select, textarea, button{
+    font: inherit;
+  }
+
+  .input{
+    width:100%;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.04);
+    color: var(--text);
+    outline: none;
+  }
+
+  .input::placeholder{
+    color: rgba(233,236,255,.45);
+  }
+
+  .row{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 520px){
+    .row{ grid-template-columns: 1fr; }
+  }
+
+  .cards{
+    display:grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 650px){
+    .cards{ grid-template-columns: 1fr; }
+  }
+
+  .card{
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(255,255,255,.03);
+    overflow:hidden;
+  }
+
+  .cardTop{
+    display:flex;
+    gap: 12px;
+    padding: 14px;
+    align-items: center;
+  }
+
+  .avatar{
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display:grid;
+    place-items:center;
+    background: rgba(124,92,255,.18);
+    border: 1px solid rgba(124,92,255,.25);
+    font-weight: 900;
+  }
+
+  .meta{
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nameRow{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .name{
+    font-weight: 900;
+    font-size: 14px;
+  }
+
+  .price{
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(46,229,157,.25);
+    background: rgba(46,229,157,.08);
+    color: #d9fff1;
+    white-space: nowrap;
+  }
+
+  .bio{
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  .traits{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 14px 14px;
+  }
+
+  .chip{
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.04);
+    color: var(--muted);
+  }
+
+  .cardActions{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn{
+    cursor:pointer;
+    border: 1px solid rgba(124,92,255,.35);
+    background: rgba(124,92,255,.16);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-weight: 800;
+    transition: transform .12s ease, background .12s ease;
+  }
+
+  .btn:hover{
+    transform: translateY(-1px);
+    background: rgba(124,92,255,.22);
+  }
+
+  .btn.secondary{
+    border-color: var(--border);
+    background: rgba(255,255,255,.04);
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .success{
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(46,229,157,.08);
+    border: 1px solid rgba(46,229,157,.25);
+    color: #d9fff1;
+    display:none;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .success.show{
+    display:block;
+  }
+
+  .smallNote{
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">RB</div>
+        <h1>Rent-A-Boyfriend</h1>
+      </div>
+      <div style="color:var(--muted);font-size:13px;">Browse • Choose • Request</div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT: profiles -->
+      <section class="panel">
+        <h2>Browse Profiles</h2>
+        <div class="content">
+          <div class="row">
+            <input id="search" class="input" placeholder="Search by name, vibe, or bio..." />
+            <select id="filter" class="input" aria-label="Filter">
+              <option value="all">All vibes</option>
+              <option value="sweet">Sweet</option>
+              <option value="funny">Funny</option>
+              <option value="gamer">Gamer</option>
+              <option value="studious">Studious</option>
+              <option value="confident">Confident</option>
+              <option value="chill">Chill</option>
+            </select>
+          </div>
+
+          <div id="cards" class="cards"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: request form -->
+      <aside class="panel">
+        <h2>Make a Request</h2>
+        <div class="content">
+          <form id="requestForm">
+            <div class="row">
+              <input id="yourName" class="input" placeholder="Your name" required />
+              <input id="occasion" class="input" placeholder="Occasion" required />
+            </div>
+
+            <div class="row" style="margin-top:10px;">
+              <input id="date" class="input" type="date" required />
+              <select id="selectedId" class="input" required>
+                <option value="" disabled selected>Select a profile</option>
+              </select>
+            </div>
+
+            <textarea id="message" class="input" style="margin-top:10px;" placeholder="Message (optional)"></textarea>
+
+            <div style="display:flex; gap:10px; margin-top:10px;">
+              <button class="btn" type="submit">Send Request</button>
+              <button class="btn secondary" type="button" id="randomPick">Random</button>
+            </div>
+
+            <div id="success" class="success"></div>
+            <div class="smallNote">Tip: click “Choose” on a profile to auto-select it.</div>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+<script>
+  // Profiles (including Christan)
+  const PROFILES = [
+    {
+      id: "kai",
+      name: "Kai",
+      price: 19,
+      vibe: ["funny", "chill"],
+      bio: "Easygoing, good at small talk, and will match your energy."
+    },
+    {
+      id: "christan",
+      name: "Christan",
+      price: 27,
+      vibe: ["sweet", "confident"],
+      bio: "Calm, supportive, and knows how to make any situation less awkward."
+    },
+    {
+      id: "noah",
+      name: "Noah",
+      price: 22,
+      vibe: ["gamer", "funny"],
+      bio: "Co-op partner vibes. Will laugh at your jokes and talk games or movies."
+    },
+    {
+      id: "jay",
+      name: "Jay",
+      price: 35,
+      vibe: ["confident", "chill"],
+      bio: "Shows up with good vibes and smooth conversation."
+    },
+    {
+      id: "eli",
+      name: "Eli",
+      price: 25,
+      vibe: ["sweet", "studious"],
+      bio: "Study-buddy energy. Organized, chill, and encouraging."
+    },
+    {
+      id: "milo",
+      name: "Milo",
+      price: 18,
+      vibe: ["sweet", "chill"],
+      bio: "Golden-retriever energy. Friendly, upbeat, and easy to be around."
+    }
+  ];
+
+  const $ = (sel) => document.querySelector(sel);
+  const cardsEl = $("#cards");
+  const searchEl = $("#search");
+  const filterEl = $("#filter");
+  const selectEl = $("#selectedId");
+  const successEl = $("#success");
+
+  function initials(name){
+    return name.split(" ").map(s => s[0]).join("").toUpperCase().slice(0,2);
+  }
+
+  function matches(profile, search, vibe){
+    const s = (search || "").trim().toLowerCase();
+    const okSearch =
+      !s ||
+      profile.name.toLowerCase().includes(s) ||
+      profile.bio.toLowerCase().includes(s) ||
+      profile.vibe.some(v => v.includes(s));
+
+    const okVibe = (vibe === "all") || profile.vibe.includes(vibe);
+    return okSearch && okVibe;
+  }
+
+  function renderSelect(){
+    selectEl.innerHTML = '<option value="" disabled selected>Select a profile</option>';
+    for (const p of PROFILES){
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = `${p.name} (${p.vibe.join(", ")})`;
+      selectEl.appendChild(opt);
+    }
+  }
+
+  function renderCards(){
+    const search = searchEl.value;
+    const vibe = filterEl.value;
+
+    const list = PROFILES.filter(p => matches(p, search, vibe));
+    cardsEl.innerHTML = "";
+
+    if (list.length === 0){
+      cardsEl.innerHTML = `<div style="color: var(--muted); padding: 6px 2px;">No matches.</div>`;
+      return;
+    }
+
+    for (const p of list){
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="cardTop">
+          <div class="avatar">${initials(p.name)}</div>
+          <div class="meta">
+            <div class="nameRow">
+              <div class="name">${p.name}</div>
+              <div class="price">$${p.price}/hr</div>
+            </div>
+            <div class="bio">${p.bio}</div>
+          </div>
+        </div>
+        <div class="traits">
+          ${p.vibe.map(v => `<span class="chip">#${v}</span>`).join("")}
+        </div>
+        <div class="cardActions">
+          <button class="btn" data-choose="${p.id}">Choose</button>
+          <button class="btn secondary" data-details="${p.id}">Details</button>
+        </div>
+      `;
+      cardsEl.appendChild(card);
+    }
+
+    cardsEl.querySelectorAll("[data-choose]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectEl.value = btn.getAttribute("data-choose");
+        successEl.classList.remove("show");
+        successEl.textContent = "";
+      });
+    });
+
+    cardsEl.querySelectorAll("[data-details]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-details");
+        const p = PROFILES.find(x => x.id === id);
+        alert(`${p.name}\nVibes: ${p.vibe.join(", ")}\nRate: $${p.price}/hr\n\n${p.bio}`);
+      });
+    });
+  }
+
+  // Random pick
+  $("#randomPick").addEventListener("click", () => {
+    const p = PROFILES[Math.floor(Math.random() * PROFILES.length)];
+    selectEl.value = p.id;
+    successEl.classList.remove("show");
+    successEl.textContent = "";
+  });
+
+  // Form submit
+  $("#requestForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const chosen = selectEl.value;
+    const p = PROFILES.find(x => x.id === chosen);
+
+    const yourName = $("#yourName").value.trim();
+    const occasion = $("#occasion").value.trim();
+    const date = $("#date").value;
+    const msg = $("#message").value.trim();
+
+    successEl.classList.add("show");
+    successEl.textContent =
+      `Request sent for ${p.name}.` +
+      (yourName ? ` Name: ${yourName}.` : "") +
+      (occasion ? ` Occasion: ${occasion}.` : "") +
+      (date ? ` Date: ${date}.` : "") +
+      (msg ? ` Message: "${msg}"` : "");
+
+    $("#message").value = "";
+  });
+
+  // Init date = today
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, "0");
+  const dd = String(today.getDate()).padStart(2, "0");
+  $("#date").value = `${yyyy}-${mm}-${dd}`;
+
+  renderSelect();
+  renderCards();
+
+  searchEl.addEventListener("input", renderCards);
+  filterEl.addEventListener("change", renderCards);
+</script>
+</body>
+</html>
